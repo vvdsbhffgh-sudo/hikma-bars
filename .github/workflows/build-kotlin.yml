@@ -5,16 +5,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o hikma_kotlin.zip -d kt
+      - run: cat hikma_full_part_00 hikma_full_part_01 > hikma_kotlin_liquiddroid_full.zip && unzip -o hikma_kotlin_liquiddroid_full.zip -d kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.13"
-      - run: gradle -p kt assembleDebug --no-daemon
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-37.1" "build-tools;37.0.0" || sdkmanager "platforms;android-37" "build-tools;36.0.0"
+      - run: cd kt && ./gradlew assembleDebug bundleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: hikma-kotlin-apk
-          path: kt/app/build/outputs/apk/debug/app-debug.apk
+          name: hikma-kotlin-full
+          path: |
+            kt/app/build/outputs/apk/debug/app-debug.apk
+            kt/app/build/outputs/bundle/release/app-release.aab
