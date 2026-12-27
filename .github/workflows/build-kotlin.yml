@@ -5,22 +5,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - run: cat hikma_full_part_00 hikma_full_part_01 > hikma_kotlin_liquiddroid_full.zip && unzip -o hikma_kotlin_liquiddroid_full.zip -d kt
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
-      - run: sdkmanager "platforms;android-37.1" "build-tools;37.0.0" || sdkmanager "platforms;android-37" "build-tools;36.0.0"
-      - run: cd kt && ./gradlew assembleDebug bundleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" -Dkotlin.daemon.jvm.options="-Xmx3g"
-        env:
-          GRADLE_OPTS: "-Xmx6g"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: hikma-kotlin-full
-          path: |
-            kt/app/build/outputs/apk/debug/app-debug.apk
-            kt/app/build/outputs/bundle/release/app-release.aab
+    - uses: actions/checkout@v4
+    - run: cat hikma_v61_part_00 hikma_v61_part_01 > hikma_kotlin_v61.zip && unzip -o hikma_kotlin_v61.zip -d kt
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "21"
+    - uses: android-actions/setup-android@v3
+      with:
+        packages: platform-tools
+    - run: sdkmanager "platforms;android-37.1" "build-tools;37.0.0" || sdkmanager "platforms;android-37" "build-tools;36.0.0"
+    - run: cd kt && ./gradlew assembleDebug bundleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+      env:
+        GRADLE_OPTS: "-Xmx6g"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: hikma-kotlin-full
+        path: |
+          kt/app/build/outputs/apk/debug/app-debug.apk
+          kt/app/build/outputs/bundle/release/app-release.aab
